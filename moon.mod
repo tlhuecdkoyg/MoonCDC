@@ -1,6 +1,6 @@
 name = "tlhuecdkoyg/MoonCDC"
 
-version = "0.3.8"
+version = "0.3.9"
 
 readme = "README.md"
 
@@ -13,7 +13,7 @@ description = "Durable SQLite change capture and resumable incremental projectio
 preferred_target = "native"
 
 import {
-  "moonbit-community/sqlite3@0.2.3",
-  "moonbitlang/async@0.22.4",
-  "moonbitlang/x@0.5.5",
+  "moonbit-community/sqlite3@0.2.4",
+  "moonbitlang/async@0.22.7",
+  "moonbitlang/x@0.5.7",
 }

@@ -1,5 +1,6 @@
 ///|
 /// Typed filters deliberately avoid SQL coercion and floating-point integer casts.
+#derive(Debug, Eq)
 pub(all) enum Predicate {
   Always
   Equal(String, Value)
@@ -9,7 +10,7 @@ pub(all) enum Predicate {
   All(Array[Predicate])
   Any(Array[Predicate])
   Not(Predicate)
-} derive(Debug, Eq)
+}
 
 ///|
 fn Predicate::check(

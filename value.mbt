@@ -1,20 +1,22 @@
 ///|
 /// SQLite storage classes. Integers are never converted through floating point.
+#derive(Debug, Eq)
 pub(all) enum Value {
   Null
   Integer(Int64)
   Real(Double)
   Text(String)
   Blob(Bytes)
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug)
 pub suberror CdcError {
   Invalid(String)
   Conflict(String)
   Stale(String)
   Corrupt(String)
-} derive(Debug)
+}
 
 ///|
 pub fn Value::storage_class(self : Value) -> String {

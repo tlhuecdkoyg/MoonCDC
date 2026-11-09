@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.9 — 2026-11-09
+
+- Validate with MoonBit v0.10.20+65efd5b93 and moon/moonrun
+  0.1.20261104 (940aa18); pin the CI installation to that compiler build.
+- Upgrade sqlite3 to 0.2.4, async to 0.22.7 and x to 0.5.7. The SQLite
+  amalgamation remains 3.49.1.
+- Migrate derive attributes and deprecated string views. Scanner offsets remain
+  bounded by their input; raw UTF-16 fragments are retained without clamping.
+  Regenerate public interfaces for explicit Int32 and core/json type names.
+- Pass the full Windows verification gate again, including 90 native tests,
+  20 JS tests, 20 wasm-gc tests, 5,134 independent REAL bit comparisons,
+  concurrent synchronization/pruning, crash recovery and large-BLOB JSONL.
+- Preserve the synchronization state machine, public business API and capture/wire
+  formats. Update CLI version output and record the reacceptance checks and
+  old-capture initialization requirements in docs/REVIEW-20261109.md.
+
 ## 0.3.8 — 2026-11-07
 
 - Run the crash-recovery PENDING-lock probe in a separate Python process. Unix

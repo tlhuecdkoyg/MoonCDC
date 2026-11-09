@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  MOONBIT_INSTALL_VERSION: 0.10.15+943464bfa
+  MOONBIT_INSTALL_VERSION: 0.10.20+65efd5b93
 jobs:
   verify:
     strategy:
@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: |
           $version = moonc -v
-          if ($version -notmatch 'v0.10.15\+943464bfa') { throw "Unexpected compiler: $version" }
+          if ($version -notmatch 'v0.10.20\+65efd5b93') { throw "Unexpected compiler: $version" }
       - name: Initialize dependency registry
         run: moon update
       - name: Verify project

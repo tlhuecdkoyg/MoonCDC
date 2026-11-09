@@ -1,21 +1,24 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct Column {
   name : String
   declared_type : String
   required : Bool
   key_position : Int32
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Table {
   name : String
   columns : Array[Column]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Row {
   values : Array[Value]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn check_name(name : String) -> Unit raise CdcError {

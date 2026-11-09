@@ -168,7 +168,8 @@ pub fn BatchDecoder::feed(
       if units > self.max_line_units - self.pending_units {
         raise Invalid("JSONL line limit exceeded")
       }
-      self.pending.write_view(chunk.view(start_offset=offset, end_offset=index))
+      // Both offsets come from this scan; retain the exact input code units.
+      self.pending.write_view(chunk.unsafe_view(start=offset, end=index))
       self.pending_units += units
       self.line(self.pending.to_string())
       self.pending = StringBuilder()
@@ -180,7 +181,7 @@ pub fn BatchDecoder::feed(
   if units > self.max_line_units - self.pending_units {
     raise Invalid("Unterminated JSONL line limit exceeded")
   }
-  self.pending.write_view(chunk.view(start_offset=offset))
+  self.pending.write_view(chunk.unsafe_view(start=offset, end=chunk.length()))
   self.pending_units += units
 }
 

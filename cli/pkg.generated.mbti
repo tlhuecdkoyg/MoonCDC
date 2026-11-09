@@ -23,10 +23,10 @@ pub struct Options {
   output : String?
   plan : String?
   format : String
-  limit : Int
-  max_batches : Int
-  max_rows : Int
-  max_input : Int
+  limit : Int32
+  max_batches : Int32
+  max_rows : Int32
+  max_input : Int32
 }
 pub fn Options::decode_batch(Self, String) -> @MoonCDC.Batch raise
 pub fn Options::decode_snapshot(Self, String) -> @MoonCDC.Snapshot raise

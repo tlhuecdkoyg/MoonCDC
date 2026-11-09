@@ -1,21 +1,24 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct ColumnSelection {
   source : String
   target : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct TableRule {
   source : Table
   target : String
   columns : Array[ColumnSelection]
   filter : Predicate
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct ProjectionPlan {
   rules : Array[TableRule]
-} derive(Debug, Eq)
+}
 
 ///|
 /// Create an editable identity plan from a captured schema manifest.

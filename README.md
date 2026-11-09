@@ -8,7 +8,7 @@ MoonCDC 为已有 SQLite 表安装事务内的行级触发器，记录带类型�
 
 **0.2.0（2026-11-06）修复 REAL 保真问题。** 0.1.0 的 SQLite 十进制格式化会使部分数值（包括 `1e300`）发生舍入偏移，导致数值变化，或使快照后的正常更新触发 before-image 冲突。新版本以整数有效位和二进制指数精确传输 REAL，恢复前仍严格比较变更前镜像。已有 0.1.0 捕获与目标须按[升级步骤](docs/OPERATIONS.md#upgrading-from-010-to-020)重新初始化；升级不能恢复旧日志中已经丢失的精度。
 
-**当前版本为 0.3.8（2026-11-07）。** 修复默认事件预算与 JSONL 单行预算不匹配的问题，使接近默认 16 Mi 代码单元上限的事件能正常导出、导入。新增真实大 BLOB 往返及两个提交边界上的进程强制终止恢复测试，并使用独立进程探测提交锁，避免 Linux 同进程锁复用干扰测试。完整变更与验证记录见 [CHANGELOG](CHANGELOG.md) 和[自查报告](docs/REVIEW-20261107.md)。
+**当前版本为 0.3.9（2026-11-09）。** 更新至下述固定 MoonBit 工具链和依赖，并重新通过 Windows 全量验证，包括 `±1e300` 快照后的普通更新、5,134 个有限 REAL 样本的独立位级比较、并发同步、进程中断恢复和大 BLOB 的 JSONL 往返。同步状态机、公开业务 API、捕获及传输格式保持兼容；不修复旧日志中已经丢失的精度。复验范围与边界见[本次记录](docs/REVIEW-20261109.md)，历史修复见 [CHANGELOG](CHANGELOG.md)。
 
 **升级要求：** 完整的 0.2.0/0.3.0/0.3.1 捕获须在维护窗口运行 `upgrade-capture`；符合当前结构要求的 0.3.2–0.3.7 捕获沿用现有触发器。更新时替换全部同步及日志清理进程，按[使用手册](docs/OPERATIONS.md)检查源结构和目标一致性。
 
@@ -34,14 +34,14 @@ MoonCDC 为已有 SQLite 表安装事务内的行级触发器，记录带类型�
 
 ## 工具链与依赖
 
-验证基线为 **2026-10-12 发布的 MoonBit `v0.10.15+943464bfa`**，对应 `moon 0.1.20261012 (748b63c)`。
+0.3.9 的验证基线为 **MoonBit `v0.10.20+65efd5b93`（编译器构建日期 2026-11-05）**，对应 `moon` / `moonrun` **`0.1.20261104 (940aa18)`（构建日期 2026-11-04）**。历史版本的发布包不受本次升级影响。
 
-- `moonbit-community/sqlite3@0.2.3`（该版本内置 SQLite 3.49.1）
-- `moonbitlang/async@0.22.4`、`moonbitlang/x@0.5.5`
+- `moonbit-community/sqlite3@0.2.4`（该版本内置 SQLite 3.49.1）
+- `moonbitlang/async@0.22.7`、`moonbitlang/x@0.5.7`
 - 原生构建需要 C 编译器：Windows 使用 MSVC，Linux 使用 GCC/Clang。
 - 测试脚本使用 Python 3.12+；JS 测试需要 Node.js 22+。
 
-安装指定版本时设置官方安装器的 `MOONBIT_INSTALL_VERSION=0.10.15+943464bfa`，参见 [MoonBit 安装说明](https://www.moonbitlang.com/download/)。纯类型/传输/筛选模块支持 native、JS 和 wasm-gc；SQLite 适配器与 CLI 仅支持 native。
+安装指定版本时设置官方安装器的 `MOONBIT_INSTALL_VERSION=0.10.20+65efd5b93`，参见 [MoonBit 安装说明](https://www.moonbitlang.com/download/)。纯类型/传输/筛选模块支持 native、JS 和 wasm-gc；SQLite 适配器与 CLI 仅支持 native。
 
 ## 快速运行
 

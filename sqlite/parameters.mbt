@@ -157,7 +157,7 @@ fn text_parameter_sql(
       if identifiers == 0 {
         raise StoreError("Empty SQLite named parameter")
       }
-      let name = sql.view(start_offset=start, end_offset=index).to_owned()
+      let name = sql.unsafe_view(start~, end=index).to_owned()
       match names.get(name) {
         Some(position) => position
         None => {
@@ -181,13 +181,13 @@ fn text_parameter_sql(
       continue
     }
     if parameter <= values.length() && values[parameter - 1] is Text(_) {
-      output.write_view(sql.view(start_offset=copied, end_offset=start))
+      output.write_view(sql.unsafe_view(start=copied, end=start))
       output.write_string("+CAST(")
-      output.write_view(sql.view(start_offset=start, end_offset=index))
+      output.write_view(sql.unsafe_view(start~, end=index))
       output.write_string(" AS TEXT)")
       copied = index
     }
   }
-  output.write_view(sql.view(start_offset=copied))
+  output.write_view(sql.unsafe_view(start=copied, end=sql.length()))
   output.to_string()
 }

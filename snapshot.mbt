@@ -1,14 +1,16 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct TableSnapshot {
   schema : Table
   rows : Array[Row]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Snapshot {
   cursor : Cursor
   tables : Array[TableSnapshot]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Snapshot::validate(self : Snapshot) -> Unit raise CdcError {

@@ -1,12 +1,14 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct RowDifference {
   table : String
   key : String
   kind : String
   columns : Array[String]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct TableAudit {
   table : String
   expected_rows : Int32
@@ -15,13 +17,14 @@ pub(all) struct TableAudit {
   unexpected : Int32
   changed : Int32
   samples : Array[RowDifference]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct AuditReport {
   cursor : Cursor
   tables : Array[TableAudit]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn TableAudit::consistent(self : TableAudit) -> Bool {

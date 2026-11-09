@@ -1,9 +1,10 @@
 ///|
 /// Parameterized SQL plus exact SQLite values; identifiers are separately quoted.
+#derive(Debug, Eq)
 pub(all) struct Statement {
   sql : String
   parameters : Array[Value]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Table::select_sql(self : Table) -> String raise CdcError {

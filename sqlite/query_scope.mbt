@@ -55,10 +55,7 @@ fn query_requires_scope(sql : String) -> Bool {
       break
     }
   }
-  let keyword = sql
-    .view(start_offset=start, end_offset=index)
-    .to_owned()
-    .to_upper()
+  let keyword = sql.unsafe_view(start~, end=index).to_owned().to_upper()
   ["INSERT", "UPDATE", "DELETE", "REPLACE", "WITH"].contains(keyword)
 }
 

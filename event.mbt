@@ -1,32 +1,36 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum Operation {
   Insert
   Update
   Delete
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Cursor {
   source : String
   sequence : Int64
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Event {
   sequence : Int64
   table : String
   operation : Operation
   before : Row?
   after : Row?
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Batch {
   start : Cursor
   end : Cursor
   high_water : Int64
   events : Array[Event]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Operation::name(self : Operation) -> String {
