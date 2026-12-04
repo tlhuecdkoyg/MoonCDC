@@ -9,6 +9,9 @@
 - Pin the compatibility baseline to moonc v1.0.0-rc1+3c0520448 and
   moon/moonrun 0.1.20261126 (ccd306a). Keep async 0.22.7 and x 0.5.7;
   preserve the SQLite 3.49.1 engine, REAL encoding and capture/wire formats.
+- Remove the CLI manifest's redundant async-root import, which RC1 reports as
+  unused under --deny-warn. Keep the actual async fs/io/stdio dependencies and
+  strict warning checks.
 - Run native adapter/CLI and full regressions in fresh Windows/Linux CI;
   add an official-latest Linux build to expose future compiler changes.
 
