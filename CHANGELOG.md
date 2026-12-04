@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.10 — 2026-12-04
+
+- Fix native adapter and CLI compilation on MoonBit 1.0.0-rc1 by upgrading
+  moonbit-community/sqlite3 from 0.2.4 to 0.2.5. The old statement parser
+  constructed core/lexbuf.StringScanner directly, which RC1 makes read-only;
+  the new binding removes that dependency without changing the SQLite API.
+- Pin the compatibility baseline to moonc v1.0.0-rc1+3c0520448 and
+  moon/moonrun 0.1.20261126 (ccd306a). Keep async 0.22.7 and x 0.5.7;
+  preserve the SQLite 3.49.1 engine, REAL encoding and capture/wire formats.
+- Run native adapter/CLI and full regressions in fresh Windows/Linux CI;
+  add an official-latest Linux build to expose future compiler changes.
+
 ## 0.3.9 — 2026-11-09
 
 - Validate with MoonBit v0.10.20+65efd5b93 and moon/moonrun
