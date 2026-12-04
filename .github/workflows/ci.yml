@@ -52,3 +52,7 @@ jobs:
         run: moon update
       - name: Verify project
         run: python scripts/verify.py
+      - name: Check public interface drift
+        run: git diff --exit-code -- '*.mbti'
+      - name: Build and run the packaged native CLI
+        run: moon run scripts/verify_archive.mbtx --target native --deny-warn

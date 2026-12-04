@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.11 — 2026-12-04
+
+- Recheck the actual public 0.3.10 archive with its registry checksum and
+  current RC1 SDK; full native/portable tests and independent SQLite regressions
+  pass. No further runtime defect was reproduced in this recheck.
+- Add a combined regression for composite WITHOUT ROWID keys, mixed storage
+  classes, JSON/JSONL, compaction, filtered projections, acknowledgement repair,
+  three consumers, retention and subsequent synchronization.
+- Add a CI gate to package the source, extract it to a fresh directory, resolve
+  declared dependencies and actually build and run the native CLI. Check public
+  interface drift after the existing full verification.
+- Keep the 0.3.10 runtime behavior, dependency versions and wire formats.
+
 ## 0.3.10 — 2026-12-04
 
 - Fix native adapter and CLI compilation on MoonBit 1.0.0-rc1 by upgrading

@@ -8,7 +8,7 @@ MoonCDC 为已有 SQLite 表安装事务内的行级触发器，记录带类型�
 
 **0.2.0（2026-11-06）修复 REAL 保真问题。** 0.1.0 的 SQLite 十进制格式化会使部分数值（包括 `1e300`）发生舍入偏移，导致数值变化，或使快照后的正常更新触发 before-image 冲突。新版本以整数有效位和二进制指数精确传输 REAL，恢复前仍严格比较变更前镜像。已有 0.1.0 捕获与目标须按[升级步骤](docs/OPERATIONS.md#upgrading-from-010-to-020)重新初始化；升级不能恢复旧日志中已经丢失的精度。
 
-**当前维护版本为 0.3.10（2026-12-04）。** 针对 MoonBit 1.0.0-rc1 的原生构建故障，将 SQLite 绑定从 `0.2.4` 升至 `0.2.5`。旧绑定直接构造 `core/lexbuf.StringScanner`，该类型在 RC1 中只读，导致适配器和 CLI 无法编译；新绑定移除了这项依赖。同时移除 CLI 清单中被 RC1 判为未使用的冗余导入，保留严格警告检查。此次保留同步状态机、公开业务 API、捕获及传输格式，复验范围见 [REVIEW-20261204.md](docs/REVIEW-20261204.md)。0.3.9 的 11 月验证仅代表当时工具链，历史记录见 [REVIEW-20261109.md](docs/REVIEW-20261109.md)。
+**当前维护版本为 0.3.11（2026-12-04）。** 延续 0.3.10 的 RC1 兼容性修复，将归档冷构建和复合主键、多消费者组合验证纳入持续集成。针对原生构建故障，0.3.10 已将 SQLite 绑定从 `0.2.4` 升至 `0.2.5`，移除旧绑定对只读 `core/lexbuf.StringScanner` 的直接构造，同时移除 CLI 冗余导入，保留严格警告检查。两版均保留同步状态机、公开业务 API、捕获及传输格式。复验见 [REVIEW-20261204.md](docs/REVIEW-20261204.md) 和[独立验收复查](docs/ACCEPTANCE-RECHECK.md)。0.3.9 的 11 月验证仅代表当时工具链。
 
 **升级要求：** 完整的 0.2.0/0.3.0/0.3.1 捕获须在维护窗口运行 `upgrade-capture`；符合当前结构要求的 0.3.2–0.3.7 捕获沿用现有触发器。更新时替换全部同步及日志清理进程，按[使用手册](docs/OPERATIONS.md)检查源结构和目标一致性。
 
@@ -34,7 +34,7 @@ MoonCDC 为已有 SQLite 表安装事务内的行级触发器，记录带类型�
 
 ## 工具链与依赖
 
-0.3.10 的兼容性基线为 **MoonBit `v1.0.0-rc1+3c0520448`（编译器构建日期 2026-11-26）**，对应 `moon` / `moonrun` **`0.1.20261126 (ccd306a)`（构建日期 2026-11-26）**。请通过 `moon version --all` 核对实际版本，不能用旧工具链的测试结果代替 RC1 验证。
+0.3.11 的兼容性基线为 **MoonBit `v1.0.0-rc1+3c0520448`（编译器构建日期 2026-11-26）**，对应 `moon` / `moonrun` **`0.1.20261126 (ccd306a)`（构建日期 2026-11-26）**。请通过 `moon version --all` 核对实际版本，不能用旧工具链的测试结果代替 RC1 验证。
 
 - `moonbit-community/sqlite3@0.2.5`（该版本内置 SQLite 3.49.1）
 - `moonbitlang/async@0.22.7`、`moonbitlang/x@0.5.7`
@@ -108,6 +108,7 @@ target.initialize_projection(source.snapshot("reporting"))
 
 ```sh
 python scripts/verify.py
+moon run scripts/verify_archive.mbtx --target native --deny-warn
 python scripts/real_regression.py
 python scripts/count_loc.py
 ```

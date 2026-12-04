@@ -1,0 +1,75 @@
+---
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+}
+---
+
+///|
+async fn run(program : String, args : Array[String], cwd : String) -> String {
+  println("+ " + program + " " + args.join(" "))
+  let result = @async.with_timeout(300000, async fn() {
+    @process.run(
+      program,
+      args,
+      cwd~,
+      stdout=Collect,
+      stderr=Collect,
+      no_console_window=true,
+      cancel_handler=@process.hard_cancel(),
+    )
+  })
+  let output = result.stdout_text()
+  println(output)
+  eprintln(result.stderr_text())
+  assert_eq(result.exit_code, 0, msg=program + " " + args.join(" "))
+  output
+}
+
+///|
+/// Rebuild exactly the source archive produced by moon package. The extracted
+/// directory starts without project-local build or dependency caches; the SDK
+/// and global registry are intentionally shared with the caller.
+async fn main {
+  let root = @env.current_dir().unwrap()
+  let work = root + "/_build/archive-verification/" + @env.now().to_string()
+  let package_dir = work + "/package"
+  let extracted = work + "/source"
+  @fs.mkdir(extracted, recursive=true)
+  run("moon", ["package", "--list", "--target-dir", package_dir], root)
+  |> ignore
+  let publish = package_dir + "/publish"
+  let archives = @fs.readdir(publish).filter(name => name.has_suffix(".zip"))
+  assert_eq(archives.length(), 1)
+  run(
+    "python",
+    ["-m", "zipfile", "-e", publish + "/" + archives[0], extracted],
+    root,
+  )
+  |> ignore
+  for name in ["_build", ".mooncakes", "moon.work"] {
+    assert_false(@fs.exists(extracted + "/" + name))
+  }
+  for
+    name in [
+      "moon.mod", "sqlite/moon.pkg", "cmd/main/moon.pkg", "scripts/integration.py",
+    ] {
+    assert_true(@fs.exists(extracted + "/" + name))
+  }
+  let manifest = @fs.read_text(extracted + "/moon.mod")
+  assert_eq(manifest, @fs.read_text(root + "/moon.mod"))
+  run("moon", ["tree"], extracted) |> ignore
+  run("moon", ["check", "--target", "native", "--deny-warn"], extracted)
+  |> ignore
+  run("moon", ["build", "--target", "native", "--deny-warn"], extracted)
+  |> ignore
+  let base = extracted + "/_build/native/debug/build/cmd/main/main"
+  let executable = if @fs.exists(base + ".exe") { base + ".exe" } else { base }
+  let version = run(executable, ["--version"], extracted).trim().to_owned()
+  assert_true(version.has_prefix("MoonCDC "))
+  assert_true(manifest.contains("version = \"" + version[8:].to_owned() + "\""))
+  run("python", ["scripts/integration.py", executable], extracted) |> ignore
+  println("PASS: packaged source builds and runs native CLI: " + version)
+}
